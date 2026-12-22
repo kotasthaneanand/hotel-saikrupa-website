@@ -159,9 +159,11 @@ function modificationHref(href,firstRef){
   return href.slice(0,i+6)+encodeURIComponent('Modification of earlier enquiry: '+firstRef+'\n'+txt);
 }
 function goWa(href,payload){ var k=payload.ref||href; if(busyRefs[k])return; busyRefs[k]=1; setTimeout(function(){delete busyRefs[k]},4500);
+  var w=window.open('about:blank','_blank'); // opened on the tap so the browser allows it
   logEnquiry(payload).then(function(res){
     var target=(res&&res.updated&&res.firstRef&&res.firstRef!==payload.ref)?modificationHref(href,res.firstRef):href;
-    window.location.href=target;
+    if(w){ w.location.href=target; window.location.href='thank-you.html'; }
+    else { window.location.href=target; }
   }); }
 function appendRef(href,ref){return href+encodeURIComponent('\nRef: '+ref)}
 
