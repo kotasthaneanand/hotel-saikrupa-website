@@ -684,6 +684,10 @@ def terms_body():
              "<p>Some bookings need an advance payment. Its cancellation and refund terms are set out in our <a href=\"refund.html\">cancellation and refund policy</a>.</p>"),
             ("Check-in and identity",
              "<p>Every guest must show valid identity proof at check-in, as required by law for hotels in India. Our guest register records this information.</p>"),
+            ("Guests and rooms",
+             "<ul><li>Visitors are not allowed in guest rooms.</li>"
+             "<li>Couples are allowed to check in with valid identity proof.</li>"
+             "<li>Smoking is not allowed inside the hotel building.</li></ul>"),
             ("Conduct and the hotel's right to refuse",
              "<p>We may refuse entry or ask a guest to leave if their conduct disturbs other guests or breaks the law.</p>"),
             ("Website content",
