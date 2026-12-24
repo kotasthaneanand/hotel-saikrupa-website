@@ -31,7 +31,7 @@ def header(active=""):
 
 def footer():
     return f'''<div class="tag-band"><div class="wrap"><p>{TAGLINE}</p></div></div>
-<footer><div class="wrap"><span>© Hotel Saikrupa, Shirdi · {E(ADDRESS)}</span><span><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @hotel_saikrupa_shirdi</a> · <a href="gallery.html">Photos</a> · <a href="reviews.html">Reviews</a> · <a href="privacy.html">Privacy policy</a></span></div></footer>
+<footer><div class="wrap"><span>© Hotel Saikrupa, Shirdi · {E(ADDRESS)}</span><span><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @hotel_saikrupa_shirdi</a> · <a href="gallery.html">Photos</a> · <a href="reviews.html">Reviews</a> · <a href="privacy.html">Privacy policy</a> · <a href="refund.html">Refund policy</a> · <a href="terms.html">Terms</a></span></div></footer>
 <a class="btn btn-wa sticky-wa" href="{WA_HELLO}" target="_blank" rel="noopener">{WA_ICON}<span>WhatsApp us</span></a>'''
 
 def room_card(r):
@@ -642,6 +642,58 @@ def full(title, desc, body, canonical, jsonld=False):
 TITLE = "Hotel Saikrupa Shirdi | Family Hotel 5 Minutes from Shri Saibaba Samadhi Mandir"
 DESC = "Family-run pure-veg hotel in Shirdi since 1988, 5 minutes' walk from Shri Saibaba Samadhi Mandir. AC and non-AC rooms, family suites for 6, parking. Book direct online for best rates."
 
+def _policy_page(eyebrow, heading, intro, sections):
+    parts = []
+    for title, body in sections:
+        parts.append(f"<h2>{title}</h2>\n{body}")
+    return f'''{header()}
+<main><section style="padding-top:20px"><div class="wrap" style="max-width:760px">
+<a class="back" href="index.html">← Back to home</a>
+<div class="section-head" style="margin-top:18px"><span class="eyebrow">{eyebrow}</span><h1 style="font-size:clamp(2rem,4.5vw,3rem)">{heading}</h1>
+<p class="muted">{intro}</p></div>
+{chr(10).join(parts)}
+<p style="margin-top:28px"><a class="back" href="index.html">← Back to home</a></p></div></section></main>
+{footer()}
+</body></html>'''
+
+def refund_body():
+    return _policy_page(
+        "Refunds", "Cancellation and refund policy",
+        "Hotel Saikrupa, Shirdi. Last updated 24-12-2026.",
+        [
+            ("Cancelling a booking",
+             "<ul><li>Free cancellation until 12 noon, one day before your check-in date, with a full refund of your advance or 6 months' credit.</li>"
+             "<li>On festival dates, free cancellation is until 7 days before check-in.</li>"
+             "<li>After those times, or if you do not arrive, the first night is charged. Any advance above the first night is refunded.</li></ul>"),
+            ("Leaving early",
+             "<p>Nights you do not stay are refunded, minus one night.</p>"),
+            ("How refunds are paid",
+             "<p>Refunds go by UPI to the same account the payment came from, within 7 working days.</p>"),
+            ("Questions",
+             "<p>Contact us on WhatsApp at <a href=\"tel:+918262800200\">8262 800 200</a> or write to <a href=\"mailto:hotelsaikrupabooking@gmail.com\">hotelsaikrupabooking@gmail.com</a>.</p>"),
+        ])
+
+def terms_body():
+    return _policy_page(
+        "Terms", "Terms of booking",
+        "Hotel Saikrupa, Shirdi. Last updated 24-12-2026.",
+        [
+            ("Bookings",
+             "<p>An enquiry is confirmed only when our reception team confirms room availability and the rate with you by phone or WhatsApp. Room rates are shown in rupees, plus GST as applicable.</p>"),
+            ("Advance payment",
+             "<p>Some bookings need an advance payment. Its cancellation and refund terms are set out in our <a href=\"refund.html\">cancellation and refund policy</a>.</p>"),
+            ("Check-in and identity",
+             "<p>Every guest must show valid identity proof at check-in, as required by law for hotels in India. Our guest register records this information.</p>"),
+            ("Conduct and the hotel's right to refuse",
+             "<p>We may refuse entry or ask a guest to leave if their conduct disturbs other guests or breaks the law.</p>"),
+            ("Website content",
+             "<p>Photos, prices and information on this website are for general guidance. Our reception team's confirmation at the time of booking is final.</p>"),
+            ("Governing law",
+             "<p>These terms are governed by the laws of India. Disputes fall under the jurisdiction of the courts in Maharashtra.</p>"),
+            ("Contact",
+             "<p>Hotel Saikrupa, Behind Shirdi Nagar Parishad office, Kankuri Road, Shirdi 423109, Maharashtra. WhatsApp <a href=\"tel:+918262800200\">8262 800 200</a>, email <a href=\"mailto:hotelsaikrupabooking@gmail.com\">hotelsaikrupabooking@gmail.com</a>.</p>"),
+        ])
+
 def main():
     site = os.path.join(ROOT, "site"); prev = os.path.join(ROOT, "preview")
     os.makedirs(prev, exist_ok=True)
@@ -649,6 +701,8 @@ def main():
     open(os.path.join(site, "index.html"), "w", encoding="utf-8").write(full(TITLE, DESC, index_body(), "https://www.shirdihotelsaikrupa.com/", True))
     open(os.path.join(site, "rooms.html"), "w", encoding="utf-8").write(full("Rooms and Prices | Hotel Saikrupa Shirdi", "AC and non-AC rooms in Shirdi near Shri Saibaba Samadhi Mandir: doubles, triples, family rooms and suites for up to 6, with weekday, weekend and festival prices.", rooms_body(), "https://www.shirdihotelsaikrupa.com/rooms.html"))
     open(os.path.join(site, "privacy.html"), "w", encoding="utf-8").write(full("Privacy Policy | Hotel Saikrupa Shirdi", "How Hotel Saikrupa, Shirdi collects and uses guest information.", privacy_body(), "https://www.shirdihotelsaikrupa.com/privacy.html"))
+    open(os.path.join(site, "refund.html"), "w", encoding="utf-8").write(full("Cancellation and Refund Policy | Hotel Saikrupa Shirdi", "Free cancellation, advance refunds and refund timing at Hotel Saikrupa, Shirdi.", refund_body(), "https://www.shirdihotelsaikrupa.com/refund.html"))
+    open(os.path.join(site, "terms.html"), "w", encoding="utf-8").write(full("Terms of Booking | Hotel Saikrupa Shirdi", "Booking, advance payment, check-in and other terms for Hotel Saikrupa, Shirdi.", terms_body(), "https://www.shirdihotelsaikrupa.com/terms.html"))
     open(os.path.join(site, "reviews.html"), "w", encoding="utf-8").write(full("Guest Reviews | Hotel Saikrupa Shirdi", "Read what devotees and families say about Hotel Saikrupa, Shirdi: some of our five-star Google reviews on our location near Shri Saibaba Samadhi Mandir, clean rooms, staff and prices.", reviews_body(), "https://www.shirdihotelsaikrupa.com/reviews.html"))
     open(os.path.join(site, "gallery.html"), "w", encoding="utf-8").write(full("Photos | Hotel Saikrupa Shirdi", "Photos of Hotel Saikrupa, Shirdi: the building on Kankuri Road, reception, lobby and bathrooms after the 2026 renovation, 350 m from Shri Saibaba Samadhi Mandir.", gallery_body(), "https://www.shirdihotelsaikrupa.com/gallery.html"))
     # preview: index without document wrapper; rooms as a full page
