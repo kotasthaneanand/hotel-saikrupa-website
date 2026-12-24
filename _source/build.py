@@ -344,8 +344,8 @@ def index_body():
 <dt>ID</dt><dd>Valid photo ID for every guest. Foreign nationals: passport and valid visa.</dd>
 <dt>Children</dt><dd>Free up to 5 years. Above 5 years, charged as an extra person (Rs 250 per night).</dd>
 <dt>Food</dt><dd>Pure vegetarian premises. No alcohol, no smoking, no visitors in guest rooms.</dd>
-<dt>Lift</dt><dd>No lift; rooms are on the ground, first and second floors. Ask for a ground-floor room if needed.<br><em>A modern hydraulic lift is being installed and will be ready by 15-12-2026.</em></dd>
-<dt>Cancellation</dt><dd>Free until 12 noon, one day before your check-in date; the full advance is refunded. Cancelled after that, or not arrived: the first night is charged and any advance above that is refunded. Leaving early: nights not stayed are refunded, minus one night. Refunds by UPI to the same account within 7 working days.<br><em>Festival dates (Shri Saibaba Punyatithi, Diwali, Christmas–New Year, Republic Day): free cancellation until 7 days before check-in; after that, the first night is charged.</em></dd></dl></div>
+<dt>Lift</dt><dd>No lift; rooms are on the ground, first and second floors. Ask for a ground-floor room if needed.<br><em>A modern hydraulic lift is being installed and will be ready by 15th January 2027.</em></dd>
+<dt>Cancellation</dt><dd>Free until 12 noon, one day before your check-in date; the full advance is refunded. Cancelled after that, or not arrived: the first night is charged and any advance above that is refunded. Leaving early: nights not stayed are refunded, minus one night. Refunds by UPI to the same account within 7 working days.<br><em>Festival dates (Shri Saibaba Punyatithi, Diwali, Christmas–New Year, Republic Day): free cancellation until 7 days before check-in; after that, the first night is charged.</em></dd><dt>Full terms</dt><dd><a href="terms.html">Terms of booking</a> · <a href="refund.html">Cancellation and refund policy</a></dd></dl></div>
 <div><div class="section-head"><span class="eyebrow">Getting here</span><h2>Distances</h2></div>
 <figure class="walkmap"><svg viewBox="0 0 600 380" role="img" aria-label="Walking route: Hotel Saikrupa to Gate 5/6 of Shri Saibaba Samadhi Mandir, 350 metres, about 5 minutes">
 <rect x="0" y="0" width="600" height="380" rx="12" fill="var(--paper-2)"/>
@@ -685,7 +685,8 @@ def terms_body():
             ("Check-in and identity",
              "<p>Every guest must show valid identity proof at check-in, as required by law for hotels in India. Our guest register records this information.</p>"),
             ("Guests and rooms",
-             "<ul><li>Visitors are not allowed in guest rooms.</li>"
+             "<ul><li>Pure vegetarian premises. No alcohol.</li>"
+             "<li>Visitors are not allowed in guest rooms.</li>"
              "<li>Couples are allowed to check in with valid identity proof.</li>"
              "<li>Smoking is not allowed inside the hotel building.</li></ul>"),
             ("Conduct and the hotel's right to refuse",
