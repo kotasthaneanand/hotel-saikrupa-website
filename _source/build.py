@@ -685,7 +685,7 @@ def terms_body():
             ("Check-in and identity",
              "<p>Every guest must show valid identity proof at check-in, as required by law for hotels in India. Our guest register records this information.</p>"),
             ("Guests and rooms",
-             "<ul><li>Pure vegetarian premises. No alcohol.</li>"
+             "<ul><li>Pure vegetarian premises.</li>"
              "<li>Visitors are not allowed in guest rooms.</li>"
              "<li>Couples are allowed to check in with valid identity proof.</li>"
              "<li>Smoking is not allowed inside the hotel building.</li></ul>"),
